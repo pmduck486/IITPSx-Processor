@@ -1,0 +1,25 @@
+MiniProject/
+
+# compiled programs
+asm
+asm.exe
+emu
+emu.exe
+
+# local tool settings
+.claude/
+
+# scratch output of the testing tools
+extras/tools/work/
+extras/tools/cwork/
+
+# not part of the submission: kept locally only
+extras/
+version1/
+README.md
+DECISIONS.md
+CONSTRAINTS.md
+BUGS.md
+CS2102_IITPSx_Claims_2501CS56.docx
+2501CS56_IITPSx.zip
+2501CS56_IITPSx/
