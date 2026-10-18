@@ -1,0 +1,21 @@
+IITPSx assembler log for tests/given/test04.asm
+
+No errors or warnings.
+
+Label table (0 labels):
+
+Assembled successfully: 6 word(s) written to tests/given/test04.o (0 warning(s)).
+
+=== Emulator output: emu -after test04.o ===
+Loaded 6 word(s) from tests/given/test04.o
+
+Program halted normally after 6 instruction(s).
+A  = 00000015 (21)
+B  = 0000002A (42)
+PC = 00000006
+SP = 000FF000
+
+Memory dump after execution (addresses 00000000..00000005):
+00000000  00000600 00000700 00000013 00000200
+00000004  00000014 00000012
+(emu exit status 0)

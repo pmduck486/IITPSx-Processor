@@ -1,0 +1,25 @@
+IITPSx test results
+===================
+PASS  test01 - Specification test1: valid but nonsense program (warnings only)
+PASS  test02 - Specification test2: every common assembly error
+PASS  test03 - Specification test3: the SET pseudo-instruction
+PASS  test04 - Specification test4: the IITPSx mul and div instructions
+PASS  test05 - Reference program (Tests.zip test4): recursive binomial coefficients
+PASS  test06 - Adding n numbers: the sum of an array
+PASS  test07 - Computing a polynomial by Horner's rule
+PASS  test08 - Mean, variance and standard deviation (integer arithmetic)
+PASS  test09 - Median of an array: sort it, then take the middle element
+PASS  test10 - Factorial computation, with a loop and with recursion
+PASS  test11 - Greatest common divisor by Euclid's algorithm
+PASS  test12 - Binary search in a sorted array (found and not found)
+PASS  test13 - Edge cases 1: arithmetic at the limits
+PASS  test14 - Edge cases 2: SET constants, number formats and label forms
+PASS  test15 - Edge cases 3: stack instructions and branches
+PASS  test16 - Assembler error test: every kind of assembly error
+PASS  test17 - Runtime error test: division by zero
+PASS  test18 - Runtime error test: division overflow
+PASS  test19 - Runtime error test: data executed as code
+PASS  test20 - Runtime error test: memory access outside memory
+PASS  test21 - Runtime error test: return to a bad address
+PASS  bubble.asm - bubble sort for the IITPSx processor
+22 passed, 0 failed

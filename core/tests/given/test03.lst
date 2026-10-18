@@ -1,0 +1,13 @@
+IITPSx listing of tests/given/test03.asm
+Address  Word      Statement
+00000000           val: SET 75    ; val = 75
+00000000 00004B00  ldc val
+00000001 00004201  adc val2
+00000002           val2: SET 66    ; val2 = 66
+
+Label table (2 labels):
+  Name                 Value         (decimal)  Kind     Line  Used
+  val                  0000004B             75  SET        12  yes
+  val2                 00000042             66  SET        15  yes
+
+0 error(s), 1 warning(s)

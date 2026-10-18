@@ -1,0 +1,78 @@
+IITPSx listing of tests/assembler_errors/test16.asm
+Address  Word      Statement
+00000000           start:
+00000000 00000100  ldc 1
+00000001           start:
+00000001 00000200  ldc 2
+                   *** error: duplicate label 'start' (first defined on line 35)
+00000002           2nd:
+00000002 00000300  ldc 3
+                   *** error: invalid label name '2nd' (must start with a letter and contain only letters and digits)
+00000003           my_value:
+00000003 00000400  ldc 4
+                   *** error: invalid label name 'my_value' (must start with a letter and contain only letters and digits)
+00000004 ????????  br nowhere
+                   *** error: undefined label 'nowhere'
+00000005           thisLabelIsFarTooLongToBeAcceptedByTheAssemblerBecauseItHasOver64Chars:
+00000005 00000500  ldc 5
+                   *** error: label 'thisLabelIsFarTooLongToBeAcceptedByTheAssemblerBecauseItHasOver6...' is longer than 64 characters
+00000006 ????????  ldc
+                   *** error: missing operand ('ldc' needs one)
+00000007 ????????  HALT 1
+                   *** error: unexpected operand '1' ('HALT' takes no operand)
+00000008 ????????  adc 5 7
+                   *** error: unexpected text '7' after operand '5'
+00000009 ????????  ldc 12abc
+                   *** error: '12abc' is not a valid number
+0000000A ????????  ldc 0x
+                   *** error: '0x' is not a valid number
+0000000B ????????  ldc 8388608
+                   *** error: operand 8388608 does not fit in 24 bits (-8388608..8388607)
+0000000C ????????  adc -8388609
+                   *** error: operand -8388609 does not fit in 24 bits (-8388608..8388607)
+0000000D ????????  data 0x100000000
+                   *** error: number '0x100000000' does not fit in 32 bits
+0000000E ????????  data -2147483649
+                   *** error: number '-2147483649' does not fit in 32 bits
+0000000F ????????  br far
+                   *** error: operand 9999984 does not fit in 24 bits (-8388608..8388607)
+00000010 ????????  br 2147483647
+                   *** error: operand 2147483647 does not fit in 24 bits (-8388608..8388607)
+00000011 ????????  ldc ,5
+                   *** error: invalid operand ',5'
+00000012 ????????  ldc @
+                   *** error: invalid operand '@'
+00000013 ????????  ldc my_value
+                   *** error: 'my_value' is not a valid label name (letters and digits only)
+00000014 ????????  ldc thisLabelIsFarTooLongToBeAcceptedByTheAssemblerBecauseItHasOver64Chars
+                   *** error: 'thisLabelIsFarTooLongToBeAcceptedByTheAssemblerBecauseItHasOver6' is not a valid label name (letters and digits only)
+00000015 ????????  fibble
+                   *** error: unknown mnemonic 'fibble'
+00000016 ????????  // a C comment
+                   *** error: unknown mnemonic '//'
+00000017           SET 10
+                   *** error: SET must follow a label, e.g. 'size: SET 10'
+00000017           value: SET abc
+                   *** error: invalid SET value 'abc' (must be a 32-bit number)
+00000017           pair: SET 5, 6
+                   *** error: invalid SET value '5, 6'
+00000017           empty: SET 
+                   *** error: missing operand for SET
+00000017 ????????  data hello
+                   *** error: undefined label 'hello'
+00000018 00001700  ldc value
+                   *** error: line is longer than 512 characters
+00000019           unused:
+00000019 00000012  HALT
+0000001A           far: SET 10000000    ; far = 10000000
+
+Label table (6 labels):
+  Name                 Value         (decimal)  Kind     Line  Used
+  start                00000000              0  address    35  no
+  value                00000017             23  address    61  yes
+  pair                 00000017             23  address    62  no
+  empty                00000017             23  address    63  no
+  unused               00000019             25  address    68  no
+  far                  00989680       10000000  SET        69  yes
+
+28 error(s), 4 warning(s)

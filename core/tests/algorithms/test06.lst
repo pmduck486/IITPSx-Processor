@@ -1,0 +1,70 @@
+IITPSx listing of tests/algorithms/test06.asm
+Address  Word      Statement
+00000000 00002400  ldc arr
+00000001 00002F00  ldc p
+00000002 00000005  stnl 0
+00000003 00002300  ldc n
+00000004 00000004  ldnl 0
+00000005 00003000  ldc k
+00000006 00000005  stnl 0
+00000007 00000000  ldc 0
+00000008 00002E00  ldc sum
+00000009 00000005  stnl 0
+0000000A           loop:
+0000000A 00003000  ldc k
+0000000B 00000004  ldnl 0
+0000000C 0000130F  brz done
+0000000D 00002E00  ldc sum
+0000000E 00000004  ldnl 0
+0000000F 00002F00  ldc p
+00000010 00000004  ldnl 0
+00000011 00000004  ldnl 0
+00000012 00000006  add
+00000013 00002E00  ldc sum
+00000014 00000005  stnl 0
+00000015 00002F00  ldc p
+00000016 00000004  ldnl 0
+00000017 00000101  adc 1
+00000018 00002F00  ldc p
+00000019 00000005  stnl 0
+0000001A 00003000  ldc k
+0000001B 00000004  ldnl 0
+0000001C FFFFFF01  adc -1
+0000001D 00003000  ldc k
+0000001E 00000005  stnl 0
+0000001F FFFFEA11  br loop
+00000020           done:
+00000020 00002E00  ldc sum
+00000021 00000004  ldnl 0
+00000022 00000012  HALT
+00000023           n:
+00000023 0000000A  data 10
+00000024           arr:
+00000024 0000000C  data 12
+00000025 FFFFFFF9  data -7
+00000026 00000019  data 25
+00000027 00000003  data 3
+00000028 00000000  data 0
+00000029 FFFFFFF1  data -15
+0000002A 00000028  data 40
+0000002B 00000008  data 8
+0000002C FFFFFFFE  data -2
+0000002D 00000009  data 9
+0000002E           sum:
+0000002E 00000000  data 0
+0000002F           p:
+0000002F 00000000  data 0
+00000030           k:
+00000030 00000000  data 0
+
+Label table (7 labels):
+  Name                 Value         (decimal)  Kind     Line  Used
+  loop                 0000000A             10  address    18  yes
+  done                 00000020             32  address    40  yes
+  n                    00000023             35  address    43  yes
+  arr                  00000024             36  address    44  yes
+  sum                  0000002E             46  address    54  yes
+  p                    0000002F             47  address    55  yes
+  k                    00000030             48  address    56  yes
+
+0 error(s), 0 warning(s)

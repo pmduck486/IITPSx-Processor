@@ -1,0 +1,45 @@
+IITPSx assembler log for tests/assembler_errors/test16.asm
+
+tests/assembler_errors/test16.asm:35: warning: label 'start' is defined but never used
+tests/assembler_errors/test16.asm:36: error: duplicate label 'start' (first defined on line 35)
+tests/assembler_errors/test16.asm:37: error: invalid label name '2nd' (must start with a letter and contain only letters and digits)
+tests/assembler_errors/test16.asm:38: error: invalid label name 'my_value' (must start with a letter and contain only letters and digits)
+tests/assembler_errors/test16.asm:39: error: undefined label 'nowhere'
+tests/assembler_errors/test16.asm:40: error: label 'thisLabelIsFarTooLongToBeAcceptedByTheAssemblerBecauseItHasOver6...' is longer than 64 characters
+tests/assembler_errors/test16.asm:42: error: missing operand ('ldc' needs one)
+tests/assembler_errors/test16.asm:43: error: unexpected operand '1' ('HALT' takes no operand)
+tests/assembler_errors/test16.asm:44: error: unexpected text '7' after operand '5'
+tests/assembler_errors/test16.asm:45: error: '12abc' is not a valid number
+tests/assembler_errors/test16.asm:46: error: '0x' is not a valid number
+tests/assembler_errors/test16.asm:47: error: operand 8388608 does not fit in 24 bits (-8388608..8388607)
+tests/assembler_errors/test16.asm:48: error: operand -8388609 does not fit in 24 bits (-8388608..8388607)
+tests/assembler_errors/test16.asm:49: error: number '0x100000000' does not fit in 32 bits
+tests/assembler_errors/test16.asm:50: error: number '-2147483649' does not fit in 32 bits
+tests/assembler_errors/test16.asm:51: error: operand 9999984 does not fit in 24 bits (-8388608..8388607)
+tests/assembler_errors/test16.asm:52: error: operand 2147483647 does not fit in 24 bits (-8388608..8388607)
+tests/assembler_errors/test16.asm:53: error: invalid operand ',5'
+tests/assembler_errors/test16.asm:54: error: invalid operand '@'
+tests/assembler_errors/test16.asm:55: error: 'my_value' is not a valid label name (letters and digits only)
+tests/assembler_errors/test16.asm:56: error: 'thisLabelIsFarTooLongToBeAcceptedByTheAssemblerBecauseItHasOver6' is not a valid label name (letters and digits only)
+tests/assembler_errors/test16.asm:58: error: unknown mnemonic 'fibble'
+tests/assembler_errors/test16.asm:59: error: unknown mnemonic '//'
+tests/assembler_errors/test16.asm:60: error: SET must follow a label, e.g. 'size: SET 10'
+tests/assembler_errors/test16.asm:61: error: invalid SET value 'abc' (must be a 32-bit number)
+tests/assembler_errors/test16.asm:62: error: invalid SET value '5, 6'
+tests/assembler_errors/test16.asm:62: warning: label 'pair' is defined but never used
+tests/assembler_errors/test16.asm:63: error: missing operand for SET
+tests/assembler_errors/test16.asm:63: warning: label 'empty' is defined but never used
+tests/assembler_errors/test16.asm:64: error: undefined label 'hello'
+tests/assembler_errors/test16.asm:67: error: line is longer than 512 characters
+tests/assembler_errors/test16.asm:68: warning: label 'unused' is defined but never used
+
+Label table (6 labels):
+  Name                 Value         (decimal)  Kind     Line  Used
+  start                00000000              0  address    35  no
+  value                00000017             23  address    61  yes
+  pair                 00000017             23  address    62  no
+  empty                00000017             23  address    63  no
+  unused               00000019             25  address    68  no
+  far                  00989680       10000000  SET        69  yes
+
+Assembly failed: 28 error(s), 4 warning(s). No object file written.

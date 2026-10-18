@@ -1,0 +1,50 @@
+IITPSx assembler log for tests/algorithms/test12.asm
+
+No errors or warnings.
+
+Label table (10 labels):
+  Name                 Value         (decimal)  Kind     Line  Used
+  search               0000000D             13  address    25  yes
+  loop                 00000016             22  address    34  yes
+  goright              0000002C             44  address    56  yes
+  found                00000030             48  address    60  yes
+  notfound             00000032             50  address    62  yes
+  leave                00000033             51  address    63  yes
+  n                    00000036             54  address    66  yes
+  arr                  00000037             55  address    67  yes
+  index1               00000041             65  address    77  yes
+  index2               00000042             66  address    78  yes
+
+Assembled successfully: 67 word(s) written to tests/algorithms/test12.o (0 warning(s)).
+
+=== Emulator output: emu -after test12.o ===
+Loaded 67 word(s) from tests/algorithms/test12.o
+
+Program halted normally after 193 instruction(s).
+A  = FFFFFFFF (-1)
+B  = 00000042 (66)
+PC = 0000000D
+SP = 00001000
+
+Memory dump after execution (addresses 00000000..00000FFF):
+00000000  00100000 0000000B 00001700 0000090D
+00000004  00004100 00000005 00002800 0000050D
+00000008  00004200 00000005 00004200 00000004
+0000000C  00000012 FFFFFB0A 00000003 00000103
+00000010  00000000 00000203 00003600 00000004
+00000014  FFFFFF01 00000303 00000302 00000202
+00000018  00000007 00001810 00000202 00000302
+0000001C  00000006 00000100 00000009 00000403
+00000020  00000402 00003700 00000006 00000004
+00000024  00000102 00000007 0000090F 00000410
+00000028  00000402 FFFFFF01 00000303 FFFFEA11
+0000002C  00000402 00000101 00000203 FFFFE611
+00000030  00000402 00000111 FFFFFF00 00000002
+00000034  0000050A 0000000E 0000000A 00000002
+00000038  00000005 00000008 0000000C 00000010
+0000003C  00000017 00000026 00000038 00000048
+00000040  0000005B 00000005 FFFFFFFF 00000000
+*
+00000FF8  00000000 00000000 00000000 00000008
+00000FFC  00000028 00000007 00000006 00000006
+(emu exit status 0)

@@ -1,0 +1,27 @@
+IITPSx listing of tests/given/test02.asm
+Address  Word      Statement
+00000000           label:
+00000000           label:
+                   *** error: duplicate label 'label' (first defined on line 18)
+00000000 ????????  br nonesuch
+                   *** error: undefined label 'nonesuch'
+00000001 ????????  ldc 08ge
+                   *** error: '08ge' is not a valid number
+00000002 ????????  ldc
+                   *** error: missing operand ('ldc' needs one)
+00000003 ????????  add 5
+                   *** error: unexpected operand '5' ('add' takes no operand)
+00000004 ????????  ldc 5, 6
+                   *** error: unexpected text ', 6' after operand '5'
+00000005           0def:
+                   *** error: invalid label name '0def' (must start with a letter and contain only letters and digits)
+00000005 ????????  fibble
+                   *** error: unknown mnemonic 'fibble'
+00000006 ????????  0def
+                   *** error: unknown mnemonic '0def'
+
+Label table (1 label):
+  Name                 Value         (decimal)  Kind     Line  Used
+  label                00000000              0  address    18  no
+
+9 error(s), 2 warning(s)

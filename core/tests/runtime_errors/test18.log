@@ -1,0 +1,24 @@
+IITPSx assembler log for tests/runtime_errors/test18.asm
+
+No errors or warnings.
+
+Label table (1 label):
+  Name                 Value         (decimal)  Kind     Line  Used
+  min                  00000005              5  address    12  yes
+
+Assembled successfully: 6 word(s) written to tests/runtime_errors/test18.o (0 warning(s)).
+
+=== Emulator output: emu -after test18.o ===
+Loaded 6 word(s) from tests/runtime_errors/test18.o
+
+Runtime error after 4 instruction(s): division overflow: -2147483648 / -1 does not fit in 32 bits
+  at PC = 00000003, word = 00000014 (div)
+A  = FFFFFFFF (-1)
+B  = 80000000 (-2147483648)
+PC = 00000004
+SP = 000FF000
+
+Memory dump after the error (addresses 00000000..00000005):
+00000000  00000500 00000004 FFFFFF00 00000014
+00000004  00000012 80000000
+(emu exit status 1)

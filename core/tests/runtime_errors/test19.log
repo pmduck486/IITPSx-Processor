@@ -1,0 +1,23 @@
+IITPSx assembler log for tests/runtime_errors/test19.asm
+
+tests/runtime_errors/test19.asm: warning: the program contains no HALT instruction
+
+Label table (1 label):
+  Name                 Value         (decimal)  Kind     Line  Used
+  count                00000003              3  address    12  yes
+
+Assembled successfully: 4 word(s) written to tests/runtime_errors/test19.o (1 warning(s)).
+
+=== Emulator output: emu -after test19.o ===
+Loaded 4 word(s) from tests/runtime_errors/test19.o
+
+Runtime error after 4 instruction(s): invalid opcode 153 (data executed as code?)
+  at PC = 00000003, word = 00000099 (??? (invalid opcode 153))
+A  = 0000009A (154)
+B  = 00000000 (0)
+PC = 00000004
+SP = 000FF000
+
+Memory dump after the error (addresses 00000000..00000003):
+00000000  00000300 00000004 00000101 00000099
+(emu exit status 1)

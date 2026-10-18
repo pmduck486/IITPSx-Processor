@@ -1,0 +1,35 @@
+IITPSx assembler log for tests/edge_cases/test14.asm
+
+No errors or warnings.
+
+Label table (7 labels):
+  Name                 Value         (decimal)  Kind     Line  Used
+  size                 00000004              4  SET         9  yes
+  neg                  FFFFFFF9             -7  SET        10  yes
+  fmt                  0000000A             10  address    21  yes
+  fmt2                 00000012             18  address    29  yes
+  mask                 000000FF            255  SET        32  yes
+  vals                 00000015             21  address    33  yes
+  res                  0000001A             26  address    38  yes
+
+Assembled successfully: 31 word(s) written to tests/edge_cases/test14.o (0 warning(s)).
+
+=== Emulator output: emu -after test14.o ===
+Loaded 31 word(s) from tests/edge_cases/test14.o
+
+Program halted normally after 21 instruction(s).
+A  = 00000015 (21)
+B  = 0000000A (10)
+PC = 00000015
+SP = 000FF000
+
+Memory dump after execution (addresses 00000000..0000001E):
+00000000  00000400 00000A01 00001A00 00000005
+00000004  0000FF00 00001A00 00000105 FFFFF900
+00000008  00001A00 00000205 00000F00 00000801
+0000000C  00001A00 00000305 FFFFF000 00001A00
+00000010  00000405 00000011 00000A00 00001500
+00000014  00000012 FFFFFFFF 80000000 7FFFFFFF
+00000018  0000000F 0000001F 0000000E 000000FF
+0000001C  FFFFFFF9 00000017 FFFFFFF0
+(emu exit status 0)

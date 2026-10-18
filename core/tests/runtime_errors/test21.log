@@ -1,0 +1,23 @@
+IITPSx assembler log for tests/runtime_errors/test21.asm
+
+No errors or warnings.
+
+Label table (1 label):
+  Name                 Value         (decimal)  Kind     Line  Used
+  proc                 00000004              4  address    11  yes
+
+Assembled successfully: 6 word(s) written to tests/runtime_errors/test21.o (0 warning(s)).
+
+=== Emulator output: emu -after test21.o ===
+Loaded 6 word(s) from tests/runtime_errors/test21.o
+
+Runtime error after 5 instruction(s): PC = 00000064 is outside the program (00000000..00000005): missing HALT, or a bad branch or return address
+A  = 00000003 (3)
+B  = 00000003 (3)
+PC = 00000064
+SP = 00001000
+
+Memory dump after the error (addresses 00000000..00000005):
+00000000  00100000 0000000B 0000010D 00000012
+00000004  00006400 0000000E
+(emu exit status 1)

@@ -1,0 +1,39 @@
+IITPSx assembler log for tests/algorithms/test07.asm
+
+No errors or warnings.
+
+Label table (6 labels):
+  Name                 Value         (decimal)  Kind     Line  Used
+  loop                 0000000C             12  address    20  yes
+  done                 0000001D             29  address    37  yes
+  x                    00000023             35  address    43  yes
+  degree               00000024             36  address    44  yes
+  coef                 00000025             37  address    45  yes
+  value                00000029             41  address    49  yes
+
+Assembled successfully: 42 word(s) written to tests/algorithms/test07.o (0 warning(s)).
+
+=== Emulator output: emu -after test07.o ===
+Loaded 42 word(s) from tests/algorithms/test07.o
+
+Program halted normally after 71 instruction(s).
+A  = 00000022 (34)
+B  = 00000029 (41)
+PC = 00000023
+SP = 00001000
+
+Memory dump after execution (addresses 00000000..00000FFF):
+00000000  00100000 0000000B FFFFFD0A 00002500
+00000004  00000004 00000003 00002500 00000101
+00000008  00000103 00002400 00000004 00000203
+0000000C  00000202 00000F0F 00000002 00002300
+00000010  00000004 00000013 00000102 00000004
+00000014  00000006 00000003 00000102 00000101
+00000018  00000103 00000202 FFFFFF01 00000203
+0000001C  FFFFEF11 00000002 00002900 00000005
+00000020  00000002 0000030A 00000012 00000003
+00000024  00000003 00000002 FFFFFFFD 00000004
+00000028  FFFFFFFB 00000022 00000000 00000000
+*
+00000FFC  00000000 00000022 00000029 00000000
+(emu exit status 0)

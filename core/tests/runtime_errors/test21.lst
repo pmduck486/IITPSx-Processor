@@ -1,0 +1,15 @@
+IITPSx listing of tests/runtime_errors/test21.asm
+Address  Word      Statement
+00000000 00100000  ldc 0x1000
+00000001 0000000B  a2sp
+00000002 0000010D  call proc
+00000003 00000012  HALT
+00000004           proc:
+00000004 00006400  ldc 100
+00000005 0000000E  return
+
+Label table (1 label):
+  Name                 Value         (decimal)  Kind     Line  Used
+  proc                 00000004              4  address    11  yes
+
+0 error(s), 0 warning(s)

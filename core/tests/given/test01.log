@@ -1,0 +1,29 @@
+IITPSx assembler log for tests/given/test01.asm
+
+tests/given/test01.asm:12: warning: label 'label' is defined but never used
+tests/given/test01.asm:16: warning: 'br loop' branches to itself (infinite loop)
+
+Label table (4 labels):
+  Name                 Value         (decimal)  Kind     Line  Used
+  label                00000000              0  address    12  no
+  loop                 00000003              3  address    16  yes
+  next                 00000005              5  address    18  yes
+  var1                 00000007              7  address    21  yes
+
+Assembled successfully: 9 word(s) written to tests/given/test01.o (2 warning(s)).
+
+=== Emulator output: emu -after test01.o ===
+Loaded 9 word(s) from tests/given/test01.o
+
+Runtime error after 10000000 instruction(s): instruction limit of 10000000 reached (infinite loop?)
+  at PC = 00000003, word = FFFFFF11 (br -1 (to 00000003))
+A  = 00000005 (5)
+B  = FFFFFFFB (-5)
+PC = 00000003
+SP = 000FF000
+
+Memory dump after the error (addresses 00000000..00000008):
+00000000  00000000 FFFFFB00 00000500 FFFFFF11
+00000004  00000011 00000300 00000700 00000000
+00000008  00000012
+(emu exit status 1)

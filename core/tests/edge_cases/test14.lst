@@ -1,0 +1,52 @@
+IITPSx listing of tests/edge_cases/test14.asm
+Address  Word      Statement
+00000000           size: SET 4    ; size = 4
+00000000           neg: SET -7    ; neg = -7
+00000000 00000400  ldc size
+00000001 00000A01  adc 10
+00000002 00001A00  ldc res
+00000003 00000005  stnl 0
+00000004 0000FF00  ldc mask
+00000005 00001A00  ldc res
+00000006 00000105  stnl 1
+00000007 FFFFF900  ldc neg
+00000008 00001A00  ldc res
+00000009 00000205  stnl 2
+0000000A           fmt:
+0000000A 00000F00  ldc 017
+0000000B 00000801  adc +8
+0000000C 00001A00  ldc res
+0000000D 00000305  stnl 3
+0000000E FFFFF000  ldc -0x10
+0000000F 00001A00  ldc res
+00000010 00000405  stnl 4
+00000011 00000011  br fmt2
+00000012           fmt2:
+00000012 00000A00  ldc fmt
+00000013 00001500  ldc vals
+00000014 00000012  HALT
+00000015           mask: SET 0xFF    ; mask = 255
+00000015           vals:
+00000015 FFFFFFFF  data 0xFFFFFFFF
+00000016 80000000  data -2147483648
+00000017 7FFFFFFF  data 2147483647
+00000018 0000000F  data 017
+00000019 0000001F  data 0x1F
+0000001A           res:
+0000001A 00000000  data 0
+0000001B 00000000  data 0
+0000001C 00000000  data 0
+0000001D 00000000  data 0
+0000001E 00000000  data 0
+
+Label table (7 labels):
+  Name                 Value         (decimal)  Kind     Line  Used
+  size                 00000004              4  SET         9  yes
+  neg                  FFFFFFF9             -7  SET        10  yes
+  fmt                  0000000A             10  address    21  yes
+  fmt2                 00000012             18  address    29  yes
+  mask                 000000FF            255  SET        32  yes
+  vals                 00000015             21  address    33  yes
+  res                  0000001A             26  address    38  yes
+
+0 error(s), 0 warning(s)

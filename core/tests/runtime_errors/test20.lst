@@ -1,0 +1,14 @@
+IITPSx listing of tests/runtime_errors/test20.asm
+Address  Word      Statement
+00000000 00000400  ldc table
+00000001 FFFFEC01  adc -20
+00000002 00000004  ldnl 0
+00000003 00000012  HALT
+00000004           table:
+00000004 00000005  data 5
+
+Label table (1 label):
+  Name                 Value         (decimal)  Kind     Line  Used
+  table                00000004              4  address    11  yes
+
+0 error(s), 0 warning(s)

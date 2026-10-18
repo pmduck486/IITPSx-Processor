@@ -1,0 +1,44 @@
+IITPSx listing of tests/algorithms/test11.asm
+Address  Word      Statement
+00000000 00100000  ldc 0x1000
+00000001 0000000B  a2sp
+00000002 FFFFFD0A  adj -3
+00000003 00042F00  ldc 1071
+00000004 00000003  stl 0
+00000005 0001CE00  ldc 462
+00000006 00000103  stl 1
+00000007           loop:
+00000007 00000102  ldl 1
+00000008 00000F0F  brz done
+00000009 00000002  ldl 0
+0000000A 00000102  ldl 1
+0000000B 00000014  div
+0000000C 00000102  ldl 1
+0000000D 00000013  mul
+0000000E 00000203  stl 2
+0000000F 00000002  ldl 0
+00000010 00000202  ldl 2
+00000011 00000007  sub
+00000012 00000203  stl 2
+00000013 00000102  ldl 1
+00000014 00000003  stl 0
+00000015 00000202  ldl 2
+00000016 00000103  stl 1
+00000017 FFFFEF11  br loop
+00000018           done:
+00000018 00000002  ldl 0
+00000019 00001E00  ldc gcd
+0000001A 00000005  stnl 0
+0000001B 00000002  ldl 0
+0000001C 0000030A  adj 3
+0000001D 00000012  HALT
+0000001E           gcd:
+0000001E 00000000  data 0
+
+Label table (3 labels):
+  Name                 Value         (decimal)  Kind     Line  Used
+  loop                 00000007              7  address    15  yes
+  done                 00000018             24  address    32  yes
+  gcd                  0000001E             30  address    38  yes
+
+0 error(s), 0 warning(s)

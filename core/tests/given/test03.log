@@ -1,0 +1,23 @@
+IITPSx assembler log for tests/given/test03.asm
+
+tests/given/test03.asm: warning: the program contains no HALT instruction
+
+Label table (2 labels):
+  Name                 Value         (decimal)  Kind     Line  Used
+  val                  0000004B             75  SET        12  yes
+  val2                 00000042             66  SET        15  yes
+
+Assembled successfully: 2 word(s) written to tests/given/test03.o (1 warning(s)).
+
+=== Emulator output: emu -after test03.o ===
+Loaded 2 word(s) from tests/given/test03.o
+
+Runtime error after 2 instruction(s): PC = 00000002 is outside the program (00000000..00000001): missing HALT, or a bad branch or return address
+A  = 0000008D (141)
+B  = 00000000 (0)
+PC = 00000002
+SP = 000FF000
+
+Memory dump after the error (addresses 00000000..00000001):
+00000000  00004B00 00004201
+(emu exit status 1)

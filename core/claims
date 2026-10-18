@@ -1,0 +1,220 @@
+CS2102 Mini Project 2026 - IITPSx Processor
+CLAIMS
+=============================================================================
+
+Name        : Pinakpani Mandal
+Roll number : 2501CS56
+
+Declaration of authorship:
+  I declare that the files listed below are my own work, written for the
+  CS2102 mini project, and that I can explain every part of them.
+
+Notation: [X] = claimed complete, * = essential item of the marking scheme.
+
+
+1. SUBMITTED FILES
+-----------------------------------------------------------------------------
+  asm.c        Two-pass assembler (ISO C89, single source file)
+  emu.c        Emulator (ISO C89, single source file)
+  bubble.asm   Bubble sort program, with bubble.lst, bubble.log, bubble.o
+  claims       This file
+  tests/       21 test programs, grouped by purpose:
+    given/             test01-05  Specification examples and the Tests.zip
+                                  reference program
+    algorithms/        test06-12  Algorithm test cases
+    edge_cases/        test13-15  Arithmetic limits, SET, number formats,
+                                  stack and branch instructions
+    assembler_errors/  test16     Assembly error detection
+    runtime_errors/    test17-21  Runtime error detection
+    summary.txt                   Result of every test: 22 passed, 0 failed
+
+  Each testNN.asm begins with a description and its expected results
+  ("; EXPECTED RESULT:" lines). Its folder also contains testNN.lst (the
+  listing), testNN.log (assembler log followed by the emulator output,
+  registers and memory dump) and testNN.o (for programs that assemble).
+
+
+2. BUILD AND USAGE
+-----------------------------------------------------------------------------
+  gcc asm.c -o asm
+  gcc emu.c -o emu
+
+  asm prog.asm                produces prog.o, prog.lst and prog.log
+  emu [options] prog.o
+      -trace     print each executed instruction, registers, memory writes
+      -before    memory dump before execution
+      -after     memory dump after execution
+      -limit N   instruction limit (default 10000000)
+      -isa       print the instruction set
+
+  Exit codes  asm: 0 success, 1 assembly errors or output file not
+                   written, 2 usage or source file error
+              emu: 0 HALT, 1 runtime error, 2 usage or load error
+
+
+3. PROGRAM DESIGN
+-----------------------------------------------------------------------------
+  Assembler
+    - A single routine, processFile(source, pass, listing), performs both
+      passes over the source file.
+        Pass 1: assigns an address to every line and builds the label
+                table; no code is generated.
+        Pass 2: checks and encodes every statement, writes the listing
+                and reports undefined labels.
+      Every statement occupies one word in both passes, so addresses are
+      identical in both passes.
+    - Data structures: instructionTable[] (mnemonic, opcode, operand
+      type), labelTable[], messages[] (sorted by line before output) and
+      programWords[].
+    - Encoding: word = ((operand & 0xFFFFFF) << 8) | opcode, with a signed
+      24-bit operand; "data" stores a full 32-bit value. A label used by
+      br, brz, brlz or call is converted to the offset
+      target - (address + 1), since PC is incremented before execution.
+        00000000 00000500  ldc 5
+        00000001 FFFFFF01  adc -1       ; loop
+        00000002 0000010F  brz done     ; offset 4 - (2 + 1) = 1
+        00000003 FFFFFD11  br loop      ; offset 1 - (3 + 1) = -3
+        00000004 00000012  HALT         ; done
+    - Output: listing (.lst), log (.log) and, only when there are no
+      errors, the object file (.o): 32-bit words, least significant byte
+      first, written in binary mode.
+
+  Emulator
+    - Loads the object file into a 2^20-word memory from address 0 and
+      repeats until HALT or a runtime error: check PC and instruction
+      limit, fetch, decode (opcode = bits 7..0, operand = bits 31..8,
+      sign-extended), increment PC, execute.
+    - Registers A and B form a two-element stack.
+    - Arithmetic is performed on unsigned values and converted to signed
+      32-bit values, giving 32-bit wrap-around without undefined behaviour
+      in C.
+
+
+4. CLAIMS
+-----------------------------------------------------------------------------
+General
+[X] * Name, roll number and declaration of authorship in every file.
+      test01-05 state that their program text is taken from the
+      specification or Tests.zip.
+[X] * Compiles without errors: gcc -std=c89 -pedantic
+[X]   Compiles without warnings: gcc -std=c89 -pedantic -W -Wall
+      -Wpointer-arith -Wwrite-strings -Wstrict-prototypes
+[X]   Consistent formatting and modular structure.
+[X] * Descriptive names and explanatory comments.
+
+Assembler (60%)
+[X] * Single routine for both passes (no internal form): processFile.
+[X] * Label errors: duplicate, undefined, invalid name, name longer than
+      64 characters.                          Evidence: test02, test16
+      Further errors: unknown mnemonic, missing, unexpected or invalid
+      operand, extra text, invalid number, operand outside 24 bits,
+      number outside 32 bits, invalid SET, line over 512 characters,
+      table limits.                            Evidence: test16 (28 errors)
+      Messages state the file and line, e.g.
+        tests/given/test02.asm:20: error: undefined label 'nonesuch'
+      Warnings: unused label, branch to itself, missing HALT, empty
+      program.
+[X] * Listing file for every program.
+[X]   Advanced listing: address, word, statement, labels, branch targets
+      by name, SET values, inline messages, label table.
+                                                 Evidence: tests/given/*.lst
+[X] * Instruction table with names and operand types: instructionTable[].
+[X] * Assembles the test programs: test01-04. The object files for the
+      supplied Tests.zip test1, test3, test4, test5 and test6 are
+      byte-for-byte identical to the supplied files.
+[X] * Additional success and failure tests with descriptions: test05-21.
+[X]   SET implemented and demonstrated: test03, test14, test16.
+[X] * mul and div implemented and demonstrated: test04 (A = 21), test07,
+      test08, test10, test11, test13, test18.
+
+Bubble sort
+[X] * Assembles without errors or warnings: bubble.lst
+[X] * Works: bubble.log
+        23 -4 7 0 15 7 -12 100 3 1  ->  -12 -4 0 1 3 7 7 15 23 100
+        5 4 3 2 1                   ->  1 2 3 4 5
+      A reusable procedure "sort" (array address in A, count on the
+      stack, locals in a stack frame), called for two arrays.
+
+Emulator (25%)
+[X]   Loads the object file; missing, empty, malformed or oversized files
+      are reported.
+[X]   Memory dump (-before, -after) in every .log of a program that
+      assembles.
+[X]   Executes the test programs: tests/summary.txt. test05 gives
+      1 10 45 120 210 252 210 120 45 10.
+[X] * Executes mul and div correctly and detects division by zero:
+      test04, test13, test17, test18.
+[X]   Detects errant programs and reports the cause, PC, instruction and
+      registers:
+        division by zero ............................... test17
+        division overflow (-2147483648 / -1) ........... test18
+        invalid opcode ................................. test19
+        memory access outside 0..1048575 ............... test20
+        PC outside the program ......................... test21, test03
+        instruction limit (endless loop) ............... test01
+        shift amount outside 0..31
+
+Test cases (15%)
+[X]   Algorithms in IITPSx assembly, including mul and div (section 5).
+
+
+5. TEST PROGRAMS
+-----------------------------------------------------------------------------
+  test01  Specification test1                       warnings, loop stopped
+  test02  Specification test2 (error handling)      9 errors
+  test03  Specification test3 (SET)                 A = 141
+  test04  Specification test4 (mul and div)         A = 21
+  test05  Tests.zip recursive binomial program      C(10,k), k = 0..9
+  test06  Sum of n numbers                          73
+  test07  Polynomial evaluation (Horner)            34
+  test08  Mean, variance, standard deviation        5, 4, 2
+  test09  Median                                    9
+  test10  Factorial, iterative and recursive        120, 720
+  test11  Greatest common divisor (Euclid)          21
+  test12  Binary search                             5, -1
+  test13  Arithmetic limits                         48 -4 -3 ...
+  test14  SET and number formats                    14 255 -7 23 -16
+  test15  Stack and branch instructions             4094 99 99 ...
+  test16  Assembly errors                           28 errors
+  test17  Division by zero                          runtime error
+  test18  Division overflow                         runtime error
+  test19  Invalid opcode                            runtime error
+  test20  Memory access outside memory              runtime error
+  test21  Return to an invalid address              runtime error
+
+
+6. DESIGN DECISIONS
+-----------------------------------------------------------------------------
+   1. Every statement occupies one word in both passes, including invalid
+      ones, so that both passes assign the same addresses.
+   2. Branch label operands become target - (address + 1); numeric branch
+      operands are used as the offset. Other operands use the label value.
+   3. Numbers are decimal, hexadecimal (0x) or octal (leading 0) with an
+      optional sign, read as 32-bit two's complement; instruction operands
+      must fit in 24 bits. A number is valid only if the whole token is
+      converted.
+   4. Labels are case-sensitive; mnemonics are not.
+   5. SET accepts a number and occupies no memory.
+   6. No object file is written when there are errors, and an existing
+      one is removed.
+   7. The object file contains raw 32-bit words, least significant byte
+      first, with no header, matching the supplied object files.
+   8. PC is incremented before an instruction executes, as specified.
+   9. Execution outside the loaded program is a runtime error.
+  10. The instruction limit (default 10,000,000) stops endless loops.
+  11. SP starts at 0xFF000 (1048576 - 4096), near the top of memory; the
+      stack grows downwards. Programs that do not set SP still run, with
+      4095 words above SP for positive offsets (the supplied Tests.zip
+      test5 relies on this). test10 demonstrates a program without SP
+      initialisation.
+  12. A source file without instructions produces the warning
+      "the program is empty".
+
+
+7. KNOWN LIMITATIONS
+-----------------------------------------------------------------------------
+  - Developed and tested with MinGW-w64 gcc 13.2 on Windows.
+  - At most 16384 labels, 10000 messages, 65536 program words and 512
+    characters per source line.
+  - Programs that execute code outside the loaded program are not
+    supported.

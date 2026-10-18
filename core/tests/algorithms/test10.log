@@ -1,0 +1,44 @@
+IITPSx assembler log for tests/algorithms/test10.asm
+
+No errors or warnings.
+
+Label table (7 labels):
+  Name                 Value         (decimal)  Kind     Line  Used
+  loop                 00000006              6  address    18  yes
+  part2                00000016             22  address    35  yes
+  fact                 0000001D             29  address    44  yes
+  base                 00000029             41  address    56  yes
+  f                    0000002D             45  address    60  yes
+  n                    0000002E             46  address    61  yes
+  rfact                0000002F             47  address    62  yes
+
+Assembled successfully: 48 word(s) written to tests/algorithms/test10.o (0 warning(s)).
+
+=== Emulator output: emu -after test10.o ===
+Loaded 48 word(s) from tests/algorithms/test10.o
+
+Program halted normally after 176 instruction(s).
+A  = 000002D0 (720)
+B  = 0000002F (47)
+PC = 0000001D
+SP = 000FF000
+
+Memory dump after execution (addresses 00000000..000FEFFF):
+00000000  00000100 00002D00 00000005 00000500
+00000004  00002E00 00000005 00002E00 00000004
+00000008  00000D0F 00002D00 00000004 00002E00
+0000000C  00000004 00000013 00002D00 00000005
+00000010  00002E00 00000004 FFFFFF01 00002E00
+00000014  00000005 FFFFF011 00000600 0000050D
+00000018  00002F00 00000005 00002F00 00000004
+0000001C  00000012 FFFFFE0A 00000003 00000103
+00000020  0000080F 00000102 FFFFFF01 FFFFF90D
+00000024  00000102 00000013 00000002 0000020A
+00000028  0000000E 00000100 00000002 0000020A
+0000002C  0000000E 00000078 00000000 000002D0
+*
+000FEFF0  00000000 00000000 00000024 00000000
+000FEFF4  00000024 00000001 00000024 00000002
+000FEFF8  00000024 00000003 00000024 00000004
+000FEFFC  00000024 00000005 00000018 00000006
+(emu exit status 0)

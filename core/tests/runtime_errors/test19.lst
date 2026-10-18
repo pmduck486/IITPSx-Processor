@@ -1,0 +1,13 @@
+IITPSx listing of tests/runtime_errors/test19.asm
+Address  Word      Statement
+00000000 00000300  ldc count
+00000001 00000004  ldnl 0
+00000002 00000101  adc 1
+00000003           count:
+00000003 00000099  data 0x99
+
+Label table (1 label):
+  Name                 Value         (decimal)  Kind     Line  Used
+  count                00000003              3  address    12  yes
+
+0 error(s), 1 warning(s)
