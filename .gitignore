@@ -6,9 +6,6 @@ asm.exe
 emu
 emu.exe
 
-# local tool settings
-.claude/
-
 # scratch output of the testing tools
 extras/tools/work/
 extras/tools/cwork/
