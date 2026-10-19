@@ -16,7 +16,6 @@ extras/tools/cwork/
 # not part of the submission: kept locally only
 extras/
 version1/
-README.md
 DECISIONS.md
 CONSTRAINTS.md
 BUGS.md
